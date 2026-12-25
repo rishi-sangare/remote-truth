@@ -31,6 +31,7 @@ Rules:
   "unspecified" if it says remote but never says where from.
 - A plain "Remote" location is not worldwide. If the text then says "US only", the answer is
   restricted to US.
-- tz_bands: the time zone band of every country or region you listed, so people can filter by
-  working hours. US, Canada and LATAM are "AMERICAS"; Europe, UK, Africa and the Middle East are
-  "EMEA"; Asia and Oceania are "APAC".
+- tz_bands: only when the posting asks for working hours, overlap or residence in some time zone.
+  US time zones (ET, PT, CT, EST, PST) and UTC-3 to UTC-10 are "AMERICAS"; GMT, CET, UK and UTC-1 to
+  UTC+4 are "EMEA"; IST, SGT, AEST, JST and UTC+5 to UTC+13 are "APAC". A range like "UTC-5 to UTC+2"
+  gives both "AMERICAS" and "EMEA". Leave it empty when no hours or time zones are mentioned.
