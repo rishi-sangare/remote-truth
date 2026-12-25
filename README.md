@@ -161,7 +161,15 @@ What I checked before relying on it: I tried four "bad" prompt edits on the loca
 
 So the checks after the LLM make the gate deaf to edits on fields they own, which is good for
 users and means the floors that matter are on what only the model decides (time zones, and the
-text-only places). The demo PR uses the last edit.
+text-only places). The demo PR uses the last edit:
+[PR #1](https://github.com/rishi-sangare/remote-truth/pull/1).
+
+- Commit 1 (the edit): CI recomputed all 143 answers on the runner's CPU with Ollama (about 55
+  minutes) and went **red**: time-zone F1 0.642 under the 0.65 floor. Precision was 0.515, just
+  over its 0.50 floor. So on Ollama the drop was smaller than on MLX locally, and the margin that
+  caught it is thin. Every other field on the runner was close to the local numbers (work mode
+  0.950, scope 0.930, countries F1 0.942), which is some evidence the two backends agree.
+- Commit 2 (the revert): prompt hash matches the cache again, eval replays it, **green**.
 
 ## Run it
 
