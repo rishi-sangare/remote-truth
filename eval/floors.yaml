@@ -1,0 +1,12 @@
+# CI fails if the rules + LLM eval on the 200 hand-labeled postings drops below any of these.
+# Set a few points under the v2 numbers from the local run (reports/eval_llm.json), so normal
+# model noise (MLX locally vs Ollama on the runner) passes and a real regression does not.
+work_mode.accuracy: 0.92        # v2: 0.950
+scope.accuracy: 0.88            # v2: 0.920
+countries.f1: 0.90              # v2: 0.941
+regions.f1: 0.80                # v2: 0.857
+tz_bands.precision: 0.50        # v2: 0.594
+tz_bands.f1: 0.65               # v2: 0.731
+contractor_or_eor.f1: 0.80      # v2: 0.900
+conflict.recall: 0.33           # v2: 0.400 (6 of 15)
+eligibility_exact: 0.80         # v2: 0.835

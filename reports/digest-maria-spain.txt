@@ -1,0 +1,30 @@
+Subject: 5 remote roles you can take from Spain
+To: maria@example.com
+
+Hi Maria,
+
+I checked 1,477 remote-ish postings today. 61 engineering roles said "remote" but only hire in the US, so they're not here. These 5 you can actually take from Spain:
+
+1. Backend Software Engineer at Enveritas (YC S18, non-profit)
+   Open worldwide.
+   https://news.ycombinator.com/item?id=50759755
+
+2. Senior Software Engineer (Security) at Wikimedia Foundation
+   Lists Spain; hours: "Must be available for team meetings and synchronous collaboration from 15:00 UTC and 21:00 UTC."; contract or EOR mentioned.
+   https://job-boards.greenhouse.io/wikimedia/jobs/8432041
+
+3. Software Engineer II - React Native - Consumer Growth at kraken.com
+   Lists Spain.
+   https://jobs.ashbyhq.com/kraken.com/d3549511-b90d-4a7c-9071-99220fd93897
+
+4. Senior Software Engineer, Database Reliability at langchain
+   Open to Europe.
+   https://jobs.ashbyhq.com/langchain/d8a8c75c-0456-440c-982e-3061133ad7f3
+
+5. Senior Site Reliability Engineer (SRE & Platform Reliability) at Affirm
+   Lists Spain.
+   https://job-boards.greenhouse.io/affirm/jobs/8218346003
+
+Each line comes from the posting's own location fields and text. Reply "more like 2" and I'll tune the next one.
+
+(Sample digest built by remote-truth. Not sent to anyone.)

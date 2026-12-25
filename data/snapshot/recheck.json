@@ -1,0 +1,24 @@
+{
+ "rechecked_at": "2026-12-25T18:36:23Z",
+ "snapshot_crawled_at": "2026-12-25T17:15:21Z",
+ "boards_rechecked": 171,
+ "boards_answering": 171,
+ "ats_postings": 1433,
+ "gone_from_board": 0,
+ "confirmed_closed_on_page": 0,
+ "gone": [],
+ "hn_closed": [
+  {
+   "id": "hn:50862074",
+   "why": "post says closed"
+  },
+  {
+   "id": "hn:50858355",
+   "why": "post says closed"
+  },
+  {
+   "id": "hn:50726196",
+   "why": "post says closed"
+  }
+ ]
+}

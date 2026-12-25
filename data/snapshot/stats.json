@@ -1,0 +1,29 @@
+{
+  "crawled_at": "2026-12-25T17:15:21Z",
+  "board_fetch_window": [
+    "2026-12-25T17:11:08Z",
+    "2026-12-25T17:15:21Z"
+  ],
+  "corpus_built_at": "2026-12-25T17:33:06Z",
+  "boards_answering": 209,
+  "jobs_seen_on_boards": 15579,
+  "hn_thread": {
+    "id": 50716606,
+    "title": "Ask HN: Who is hiring? (December 2026)",
+    "posts": 224,
+    "remote_ish": 127
+  },
+  "postings_in_corpus": 1560,
+  "by_source": {
+    "greenhouse": 622,
+    "lever": 127,
+    "ashby": 684,
+    "hn": 127
+  },
+  "companies": 298,
+  "jsonld_found": 127,
+  "http_requests": 2,
+  "cache_hits": 655,
+  "seconds": 6.1,
+  "per_board_cap": 14
+}

@@ -1,0 +1,56 @@
+{
+  "run_at": "2026-12-25T18:40:57+00:00",
+  "postings": 1560,
+  "unique_postings": 1477,
+  "duplicates": 83,
+  "hn_posts_linking_crawled_board": 13,
+  "work_mode": {
+    "remote": 1513,
+    "hybrid": 44,
+    "onsite": 3
+  },
+  "scope_of_remote": {
+    "restricted": 1326,
+    "worldwide": 73,
+    "unspecified": 114
+  },
+  "remote_us_only": 646,
+  "conflicts": 128,
+  "conflict_kinds": {
+    "says_open_but_region_locked": 83,
+    "says_remote_but_office": 45
+  },
+  "stale_flags": {
+    "posted_over_60_days_ago": 619,
+    "hn_post_says_closed": 3
+  },
+  "visa": {
+    "unspecified": 1414,
+    "no_sponsorship": 111,
+    "sponsors": 35
+  },
+  "contractor_or_eor": 147,
+  "tz_required": 136,
+  "extractor": {
+    "postings": 1560,
+    "llm_needed": 1162,
+    "llm_cached": 1161,
+    "llm_called": 0,
+    "llm_failed": 2,
+    "llm_ms": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "answered": 1161,
+    "answer_ms": 4018469,
+    "answer_prompt_tokens": 1055357,
+    "answer_completion_tokens": 44904
+  },
+  "seconds": 92.3,
+  "per_1k_postings": {
+    "llm_calls": 744.9,
+    "prompt_tokens": 677094,
+    "completion_tokens": 28809,
+    "model_seconds_one_at_a_time": 2578,
+    "usd": 0.0
+  }
+}

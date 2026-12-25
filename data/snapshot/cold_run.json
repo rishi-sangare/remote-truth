@@ -1,0 +1,13 @@
+{
+  "note": "Stats of the first full rules + LLM run over the snapshot, copied from its summary.json before later runs (which replay the cache) overwrote it. 3 requests in flight to one local MLX server that other jobs were also using.",
+  "run_at": "2026-12-25T18:06:07Z",
+  "postings": 1560,
+  "llm_needed": 1162,
+  "llm_called": 1011,
+  "llm_cached_from_eval": 146,
+  "llm_failed": 10,
+  "wall_seconds": 1134.2,
+  "prompt_tokens": 919422,
+  "completion_tokens": 38442,
+  "later_fix": "9 of the 10 failures were answers cut off at max_tokens=200 (long country lists); max_tokens is now 400 and those were recomputed. 1 posting still fails and falls back to rules."
+}

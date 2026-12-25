@@ -1,0 +1,78 @@
+name: eval-gate
+
+# Unit tests, then the extractor eval on the frozen 200-posting snapshot in data/eval/.
+# LLM answers are cached in data/llm_cache.jsonl, keyed by (model, prompt hash, input). When the
+# prompt or the evidence picker changes, the keys change, so CI starts Ollama on the runner
+# (qwen2.5:7b on CPU, no key needed) and recomputes those answers. The job fails if any metric in
+# eval/floors.yaml drops below its floor.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      no_cache:
+        description: "Ignore the LLM cache and recompute every answer on the runner"
+        type: boolean
+        default: false
+
+concurrency:
+  group: eval-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - run: uv run pytest -q
+
+  eval:
+    needs: unit
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+
+      - name: Rules-only eval (no LLM)
+        run: uv run remote-truth eval --mode rules --out reports/eval_rules.json
+
+      - name: Count LLM answers that are not cached
+        id: misses
+        run: |
+          if [ "${{ inputs.no_cache }}" = "true" ]; then mv data/llm_cache.jsonl data/llm_cache.committed.jsonl; fi
+          echo "n=$(uv run remote-truth llm-misses)" >> "$GITHUB_OUTPUT"
+
+      - name: Start Ollama (only when answers are missing)
+        if: steps.misses.outputs.n != '0'
+        run: |
+          echo "${{ steps.misses.outputs.n }} answers to compute on the runner"
+          docker run -d --name ollama -p 11434:11434 \
+            -e OLLAMA_KEEP_ALIVE=-1 -e OLLAMA_NUM_PARALLEL=1 -e OLLAMA_CONTEXT_LENGTH=4096 ollama/ollama
+          for _ in $(seq 1 30); do curl -fs localhost:11434/api/version && break; sleep 1; done
+          docker exec ollama ollama pull qwen2.5:7b > /dev/null
+          {
+            echo "LLM_BASE_URL=http://127.0.0.1:11434/v1"
+            echo "LLM_MODEL=qwen2.5:7b"
+            echo "LLM_TIMEOUT_S=300"
+            echo "LLM_WORKERS=1"
+          } >> "$GITHUB_ENV"
+
+      - name: Eval (rules + LLM) against the floors
+        run: |
+          if [ "${{ steps.misses.outputs.n }}" = "0" ]; then OFF=--offline; else OFF=; fi
+          uv run remote-truth eval --mode llm $OFF --floors eval/floors.yaml --out reports/eval_llm.json
+
+      - name: Upload eval output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-reports
+          path: |
+            reports/eval_*.json
+            data/llm_cache.jsonl

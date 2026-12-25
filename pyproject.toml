@@ -1,0 +1,22 @@
+[project]
+name = "remote-truth"
+version = "0.1.0"
+description = "Checks where a remote job can really be done from, and whether it is still open"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.29.0",
+    "pycountry>=26.2.16",
+    "pyyaml>=6.0.5",
+]
+
+[project.scripts]
+remote-truth = "remote_truth.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.17,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
